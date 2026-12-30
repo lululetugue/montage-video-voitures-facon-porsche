@@ -94,14 +94,17 @@ def prim(ty,lo,di,co,ru,p,em=0,me=0,rot=(0,0,0)):
 for d in C.get('prims',[]): prim(d[0],d[1],d[2],d[3],d[4],body,d[5] if len(d)>5 else 0,0,d[6] if len(d)>6 else (0,0,0))
 body.scale=(S,S,S);body.rotation_euler=(0,0,R(C['yaw']));body.location=C.get('off',[0,0,0])
 # --- rivale (voiture d'un bloc) : J['rival']={model,len,yaw}
-riv=emp('riv')
+riv=emp('riv');RW=[]
 if J.get('rival'):
   RV=J['rival'];rr=emp('rr',p=riv);L_=load(RV['model'])
   ds_=sorted(max(x.dimensions) for x in L_)
   L_=[x for x in L_ if not (max(x.dimensions)>3*ds_[int(len(ds_)*.9)] and (bpy.data.objects.remove(x) or 1))]
   P_=[bb(x) for x in L_];m0=[min(b[0][i] for b in P_) for i in range(3)];m1=[max(b[1][i] for b in P_) for i in range(3)]
   k_=RV.get('len',4.7)/max(m1[0]-m0[0],m1[1]-m0[1]);ro=emp('ro',[-(m0[0]+m1[0])/2,-(m0[1]+m1[1])/2,-m0[2]],rr);rr.scale=[k_]*3;rr.rotation_euler=(0,0,R(RV.get('yaw',90)))
-  for x in L_: x.parent=ro
+  for x in L_:
+    x.parent=ro
+    if x.name.startswith('rou_'):  # roues de la rivale : origine au centre pour tourner
+      b=bb(x);q=V([(b[0][i]+b[1][i])/2 for i in range(3)]);x.data.transform(mathutils.Matrix.Translation(-q));x.location=q;RW.append(x)
   print('RIV',m0,m1,sorted({m.name for x in L_ for m in x.data.materials if m})[:40])
 if J.get('phares'):  # rivale au loin : deux phares + halo rouge
   for y_ in(-.62,.62):
@@ -185,6 +188,7 @@ def pose(sh,u,n):
   road.location=(-(d%9),0,0)
   rv=sh.get('riv')
   if rv: riv.location=ev(rv['loc'],u);riv.rotation_euler=[R(q) for q in ev(rv.get('rot',[0,0,0]),u)]
+  for o in RW: o.rotation_euler=((d+riv.location[0])/.322,0,0)
   e=sh.get('eng')
   if e: eng.location=ev(e['loc'],u);eng.rotation_euler=[R(q) for q in ev(e.get('rot',[0,0,0]),u)];q=ev(e.get('sc',1),u);eng.scale=(q,q,q)
   if e and MO: moteur(ev(e.get('vil',0),u))
@@ -203,11 +207,11 @@ for sh in J['shots']:
     if sh.get('mb'):  # flou réel : deux clés autour de l'image
       for fr,uu in((0,(i-.5)/(n-1)),(1,i/(n-1)),(2,(i+.5)/(n-1))):
         pose(sh,min(1,max(0,uu)),n)
-        for o in [car,road,cam,*wh.values(),*hub.values()]:
+        for o in [car,road,cam,*wh.values(),*hub.values(),riv,*RW]:
           o.keyframe_insert('location',frame=fr);o.keyframe_insert('rotation_euler',frame=fr)
       sc.frame_set(1)
     else:
-      for o in [car,road,cam,*wh.values(),*hub.values()]:
+      for o in [car,road,cam,*wh.values(),*hub.values(),riv,*RW]:
         if o.animation_data: o.animation_data_clear()
       pose(sh,i/max(1,n-1),n)
     uu=i/max(1,n-1)

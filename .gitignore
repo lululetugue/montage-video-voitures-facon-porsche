@@ -5,7 +5,8 @@ __pycache__/
 *.bak
 *.log
 # lourd, privé ou recalculable : reste hors du dépôt
-models/
+models/*
+!models/f360/
 music/
 voice/
 out/

@@ -24,3 +24,4 @@ Les scripts attendent le dossier de travail dans `/root/le-dossier`.
 Modèles 3D, voix de référence, musique, images calculées et vidéos finies. Dernière vidéo (BMW M3 CSL), modèles CC BY 4.0 :
 - [BMW M3 E46 CSL](https://sketchfab.com/3d-models/bmw-m3-e46-csl-602369fdf95b4b70bc8e2485e4fdc8d3), par niev → `models/602369fdf95b4b70bc8e2485e4fdc8d3/model.glb`
 - [BMW M3 S54 Piston](https://sketchfab.com/3d-models/bmw-m3-s54-piston-e2f54827ddfd435f9f60a5d371017638), par altrous → `models/e2f54827ddfd435f9f60a5d371017638/model.glb`
+- [360_ Modena 1to 1](https://sketchfab.com/3d-models/360--modena-1to-1-0b498beb338447e9aee41f8f22a3c516), par bunnamchai.bu1, CC BY 4.0 : carrosserie de `models/f360/model.glb`, modifiée (peinture, vitres, feux, roues ajoutés par `bin/prep_f360.py`)
