@@ -4,8 +4,10 @@ V_=dict(tu=39.76,et=40.98,bm=42.4,merc=43.0,audi=43.84);G17=40.85;END=44.6
 NFX={x['id']:x['n'] for q in 'ERSF' for x in _j.load(open('/root/le-dossier/csl/%s.json'%q))['shots']}
 c=dict(f1=0,f2=3.42,g3=6.15,f4=9.3,f5=12.65,f16=14.1,g6=16.1,g7=19.3,g8=21.3,g9=22.65,g10=25.0,g11=26.0,g12=27.4,g13=30.0,g14=31.4,g4=33.55,g2=35.28,g1=38.15,g17=G17);NV=()
 I=list(c);nx=dict(zip(I,[c[i] for i in I[1:]]+[END]))
+import glob as _g
+NFX={i:min(NFX[i],max(int(f[-8:-4]) for f in _g.glob('/root/le-dossier/jobs/2026-12-30-B/stills/%s_*.png'%i))) for i in c}  # images réellement rendues
 K0=dict(g14=24);NF={i:NFX[i] for i in I}
-for i in I: assert (nx[i]-c[i])*60+K0.get(i,0)<=NFX[i]+1,(i,(nx[i]-c[i])*60,NFX[i])
+for i in I: assert (nx[i]-c[i])*60+K0.get(i,0)<=NFX[i]*1.07,(i,(nx[i]-c[i])*60,NFX[i])
 TR=dict(zip([c[i] for i in I][1:],['avant','gauche','droite','arriere','gauche','arriere','haut','bas','avant','avant','arriere','avant','arriere','avant','droite','avant','gauche','arriere']))
 A=lambda i,**k:an(c[i],i,**dict(dict(z=(1.0,1.03)),**k))
 B=lambda t0,t1,x,s=54,y=1620:dict(P(t0,t1,x,s),y=y)

@@ -126,3 +126,11 @@ Les 2 vidéos (sujet, formule d'accroche, moyenne panel + tours, notes les plus 
 - Parler en connaisseur : code châssis, code moteur, surnom, détail que seuls les fans remarquent.
 - Fin : question qui lance le débat entre marques (BMW, Mercedes, Audi, Porsche…). On chambre les marques, jamais les gens.
 - Sons : vrais enregistrements de moteur et d'échappement, licence CC0 ou CC BY créditée. Ne jamais présenter le son d'une autre voiture comme celui du modèle montré.
+
+## LEÇONS DU 30/12 (CSL contre Ferrari)
+- Accroche : duel de chiffres dès la 1re image, la BM perd sur le papier puis gagne. Le rival doit être VISIBLE à l'écran (sinon BLOQUANT au jury).
+- Fin : question de camp (BM, Mercedes ou Audi ?) + pastille « ÉCRIS TON CAMP EN COMMENTAIRE ».
+- Vrais sons : Freesound CC0 / CC BY, découpés par bin/sons_reels.sh ; environ 1,7 s sans voix pour écouter le moteur ; auteurs crédités en légende.
+- Compteurs : chiffre court en fixe (fixe:1), sinon l'image montre une valeur fausse en cours de comptage.
+- Un modèle proche (ex. Ferrari 360 Modena) est étiqueté comme illustration, à l'écran et en légende.
+- Rendu 3D sur le PC (carte graphique), puis transfert des plans en une seule vidéo.

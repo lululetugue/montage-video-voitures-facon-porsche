@@ -456,7 +456,7 @@ for n in ([int(float(x)*FPS) for x in sys.argv[4].split(',')] if len(sys.argv)>4
   if s.get('map'): img=Image.new('RGB',(W,H),(4,4,6))
   else:
     if s.get('anim'):
-      k0=s.get('k0',0);kf=min(s['n'],1+k0+pr*(s['n']-1-k0));k=int(kf);fr=kf-k;s['img']='%s_%04d'%(s['anim'],k);im=Image.open(T['anim_dir']+s['img']+'.png').convert('RGB')
+      k0=s.get('k0',0);kf=min(s['n'],1+k0+pr*(s['n']-1-k0));kf=round(kf) if abs(kf-round(kf))<.06 else kf;k=int(kf);fr=kf-k;s['img']='%s_%04d'%(s['anim'],k);im=Image.open(T['anim_dir']+s['img']+'.png').convert('RGB')
       if fr>.04 and k<s['n']: im=tween(im,Image.open(T['anim_dir']+'%s_%04d.png'%(s['anim'],k+1)).convert('RGB'),fr)
     else: im=still(T['stills']+s['img']+'.png')
     iw,ih=im.size
