@@ -1,0 +1,19 @@
+.env*
+*.key
+*.pem
+__pycache__/
+*.bak
+*.log
+# lourd, privé ou recalculable : reste hors du dépôt
+models/
+music/
+voice/
+out/
+logs/
+**/stills/
+**/apercu/
+jobs/**/prises/
+jobs/**/qc/
+jobs/**/*.mp4
+jobs/**/*.wav
+jobs/**/*.png

@@ -1,0 +1,578 @@
+{
+"fps": 60,
+"lead": 0,
+"tempo": 1,
+"duration": 40.9,
+"credit_size": 30,
+"credit_w": 640,
+"stills": "/root/le-dossier/jobs/2026-12-22-B/stills/",
+"anim_dir": "/root/le-dossier/jobs/2026-12-22-B/stills/",
+"out": "/root/le-dossier/jobs/2026-12-22-B/video_muette.mp4",
+"credits": "RECONSTITUTION 3D · MODÈLES CC BY / SKETCHFAB :\nWILLOWBOXART, ANDERTAN, LOBSTOR",
+"risers": [
+24.85
+],
+"riser_vol": 0.22,
+"sfx_gap": 2.6,
+"boom_vol": 0.12,
+"whoosh_vol": 0.13,
+"shots": [
+{
+"t": 0,
+"img": "b1f_0001",
+"anim": "b1f",
+"n": 200,
+"k0": 0,
+"z": [
+1.25,
+1.4
+],
+"streaks": 1,
+"dy": 60
+},
+{
+"t": 3.3,
+"img": "b0f_0089",
+"anim": "b0f",
+"n": 288,
+"k0": 88,
+"z": [
+1.3,
+1.42
+],
+"streaks": 1,
+"dy": 60
+},
+{
+"t": 6.25,
+"img": "t1",
+"z": [
+1.3,
+1.55
+],
+"flicker": 1,
+"dy": 60
+},
+{
+"t": 8.6,
+"img": "p2",
+"z": [
+1.0,
+1.25
+]
+},
+{
+"t": 10.3,
+"img": "p1f_0001",
+"anim": "p1f",
+"n": 145,
+"k0": 0,
+"z": [
+1.35,
+1.45
+]
+},
+{
+"t": 12.7,
+"img": "p3",
+"z": [
+1.0,
+1.15
+]
+},
+{
+"t": 15.35,
+"img": "t1",
+"z": [
+1.0,
+1.18
+]
+},
+{
+"t": 17.95,
+"img": "b2f_0001",
+"anim": "b2f",
+"n": 235,
+"k0": 0,
+"z": [
+1.3,
+1.35
+],
+"streaks": 1
+},
+{
+"t": 20.15,
+"img": "t2",
+"map": 1,
+"credits": "CARTE : NATURAL EARTH (DOMAINE PUBLIC)"
+},
+{
+"t": 22.6,
+"img": "e3",
+"z": [
+1.2,
+1.4
+],
+"streaks": 1,
+"ang": 5.7,
+"dy": 60
+},
+{
+"t": 24.85,
+"img": "r1",
+"z": [
+1.3,
+1.5
+],
+"thermal": 1,
+"dy": 60
+},
+{
+"t": 26.0,
+"img": "r2",
+"z": [
+1.0,
+1.1
+],
+"thermal": 1,
+"target": [
+615,
+1150
+]
+},
+{
+"t": 27.5,
+"img": "e4",
+"z": [
+1.2,
+1.4
+],
+"streaks": 1,
+"dy": 60
+},
+{
+"t": 29.1,
+"img": "e2",
+"z": [
+1.0,
+1.12
+],
+"dy": 40
+},
+{
+"t": 30.75,
+"img": "b2f_0001",
+"anim": "b2f",
+"n": 235,
+"k0": 0,
+"z": [
+1.25,
+1.3
+],
+"streaks": 1
+},
+{
+"t": 34.65,
+"img": "b0f_0049",
+"anim": "b0f",
+"n": 288,
+"k0": 48,
+"z": [
+1.3,
+1.42
+],
+"streaks": 1,
+"dy": 60
+},
+{
+"t": 38.65,
+"img": "r2",
+"z": [
+1.0,
+1.12
+]
+}
+],
+"overlays": [
+{
+"type": "map",
+"t0": 20.15,
+"t1": 22.55,
+"bbox": [
+-170,
+-50,
+20,
+84
+],
+"box": [
+70,
+560,
+940,
+900
+],
+"marks": [
+{
+"lon": -100,
+"lat": 40,
+"txt": "ÉTATS-UNIS",
+"dx": 0,
+"dy": 60,
+"dt": 0.1,
+"size": 84,
+"anchor": "mm"
+},
+{
+"lon": -106,
+"lat": 57,
+"txt": "CANADA",
+"dx": 0,
+"dy": -55,
+"dt": 0.1,
+"size": 84,
+"anchor": "mm"
+}
+]
+},
+{
+"type": "title",
+"t0": 0,
+"t1": 3.25,
+"lines": [
+[
+"IL APPELLE LE PÈRE NOËL",
+"w"
+],
+[
+"L'ARMÉE RÉPOND",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+95,
+150
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 3.3,
+"t1": 6.2,
+"lines": [
+[
+"L'ESCORTE",
+"w"
+],
+[
+"DU PÈRE NOËL",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+160,
+140
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 3.3,
+"t1": 6.2,
+"text": "AVIONS ILLUSTRATIFS",
+"y": 1380,
+"size": 76
+},
+{
+"type": "title",
+"t0": 6.25,
+"t1": 8.55,
+"lines": [
+[
+"RECHERCHÉ",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+170
+],
+"instant": 1
+},
+{
+"type": "stars",
+"t0": 6.25,
+"t1": 8.55,
+"y": 480
+},
+{
+"type": "title",
+"t0": 8.6,
+"t1": 12.65,
+"lines": [
+[
+"1955",
+"r"
+],
+[
+"UN ENFANT APPELLE",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+230,
+115
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 10.3,
+"t1": 12.65,
+"text": "« ALLÔ, PÈRE NOËL ? »",
+"y": 1380,
+"size": 90
+},
+{
+"type": "title",
+"t0": 12.7,
+"t1": 15.3,
+"lines": [
+[
+"AU BOUT DU FIL",
+"w"
+],
+[
+"UN COLONEL",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+120,
+170
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 12.7,
+"t1": 15.3,
+"text": "ILLUSTRATION",
+"y": 1380,
+"size": 76
+},
+{
+"type": "title",
+"t0": 15.35,
+"t1": 17.9,
+"lines": [
+[
+"MISSION",
+"w"
+],
+[
+"ACCEPTÉE",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+170,
+170
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 15.35,
+"t1": 17.9,
+"text": "SELON L'HISTOIRE OFFICIELLE",
+"y": 1380,
+"size": 76
+},
+{
+"type": "title",
+"t0": 17.95,
+"t1": 20.1,
+"lines": [
+[
+"DEPUIS 1955",
+"r"
+],
+[
+"CHAQUE ANNÉE",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+150,
+130
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 20.15,
+"t1": 22.55,
+"lines": [
+[
+"LE NORAD",
+"r"
+],
+[
+"SURVEILLE LES MISSILES",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+190,
+105
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 22.6,
+"t1": 24.8,
+"lines": [
+[
+"…ET SURVEILLE",
+"w"
+],
+[
+"UN TRAÎNEAU",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+120,
+150
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 24.85,
+"t1": 27.45,
+"lines": [
+[
+"NEZ DE RUDOLPHE",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+135
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 24.85,
+"t1": 27.45,
+"text": "SELON LE NORAD",
+"y": 1380,
+"size": 90
+},
+{
+"type": "title",
+"t0": 27.5,
+"t1": 30.7,
+"lines": [
+[
+"LES CHASSEURS",
+"r"
+],
+[
+"LE REJOIGNENT",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+135,
+130
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 27.5,
+"t1": 30.7,
+"text": "AVIONS ILLUSTRATIFS",
+"y": 1380,
+"size": 76
+},
+{
+"type": "title",
+"t0": 30.75,
+"t1": 34.6,
+"lines": [
+[
+"PROCHAINE MISSION",
+"w"
+],
+[
+"JEUDI",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+110,
+240
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 32.6,
+"t1": 34.6,
+"text": "71E ANNÉE",
+"y": 1380,
+"size": 100
+},
+{
+"type": "title",
+"t0": 34.65,
+"t1": 40.9,
+"lines": [
+[
+"TU L'ESCORTES…",
+"w"
+],
+[
+"OU TU L'INTERCEPTES ?",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+140,
+115
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 38.65,
+"t1": 40.9,
+"text": "ÉCRIS-LE EN COMMENTAIRE",
+"y": 1380,
+"size": 90
+}
+],
+"flash": [
+8.6,
+24.85
+],
+"silence": [
+24.7,
+24.9
+]
+}

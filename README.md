@@ -1,1 +1,24 @@
 # montage-video-voitures-facon-porsche
+
+Vidéos verticales (1080×1920, 60 i/s) de voitures en 3D : présentation, portes, capot, moteur sorti, avec voix, sous-titres et bruitages.
+
+## Dossiers
+- `bin/` : scripts (rendu, montage, son, voix)
+- `csl/`, `gtr/` : réglages de scène par voiture
+- `jobs/<date>-<A|B>/` : script, timeline et légendes de chaque vidéo
+- `sfx/`, `assets/` : bruitages, polices, cartes
+
+## Chaîne de fabrication
+1. `bin/prep_*.py` : prépare le modèle 3D (portes, capot, roues séparés)
+2. `bin/jobs_*.py` : liste des plans et caméras
+3. `bin/auto.py` : rendu Blender (`LD_BASE` = dossier de travail)
+4. `bin/voix_clone2.py` puis `bin/voix_monte2.py` : voix
+5. `bin/tl_*.py` : timeline (titres, sous-titres, sons)
+6. `bin/monte.sh <job>` : montage, puis `bin/web.sh` pour la version à publier
+
+Les scripts attendent le dossier de travail dans `/root/le-dossier`.
+
+## Non inclus
+Modèles 3D, voix de référence, musique, images calculées et vidéos finies. Dernière vidéo (BMW M3 CSL), modèles CC BY 4.0 :
+- [BMW M3 E46 CSL](https://sketchfab.com/3d-models/bmw-m3-e46-csl-602369fdf95b4b70bc8e2485e4fdc8d3), par niev → `models/602369fdf95b4b70bc8e2485e4fdc8d3/model.glb`
+- [BMW M3 S54 Piston](https://sketchfab.com/3d-models/bmw-m3-s54-piston-e2f54827ddfd435f9f60a5d371017638), par altrous → `models/e2f54827ddfd435f9f60a5d371017638/model.glb`

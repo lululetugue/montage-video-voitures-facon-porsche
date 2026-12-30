@@ -1,0 +1,623 @@
+{
+"fps": 60,
+"lead": 0,
+"tempo": 1,
+"duration": 42.8,
+"credit_size": 30,
+"credit_w": 640,
+"stills": "/root/le-dossier/jobs/2026-12-22-A/stills/",
+"anim_dir": "/root/le-dossier/jobs/2026-12-22-A/stills/",
+"out": "/root/le-dossier/jobs/2026-12-22-A/video_muette.mp4",
+"credits": "ILLUSTRATION 3D · APPAREIL RÉEL INCONNU\nMODÈLES : 42MANAKO (CC BY), MGG8 (CC0) / SKETCHFAB",
+"risers": [
+30.05
+],
+"riser_vol": 0.22,
+"sfx_gap": 2.6,
+"boom_vol": 0.12,
+"whoosh_vol": 0.13,
+"shots": [
+{
+"t": 0,
+"img": "a1f_0001",
+"anim": "a1f",
+"n": 240,
+"k0": 0,
+"z": [
+1,
+1
+],
+"filmed": [
+0.85,
+500,
+1000,
+680,
+880
+],
+"phone": 1
+},
+{
+"t": 3.95,
+"img": "a2f_0001",
+"anim": "a2f",
+"n": 180,
+"k0": 0,
+"z": [
+1,
+1
+],
+"filmed": [
+0.6,
+820,
+1000,
+330,
+900
+],
+"phone": 1
+},
+{
+"t": 6.93,
+"img": "a2f_0001",
+"anim": "a2f",
+"n": 180,
+"k0": 0,
+"z": [
+1.35,
+1.45
+],
+"streaks": 1,
+"ang": 3.0,
+"dy": 60
+},
+{
+"t": 8.85,
+"img": "s1",
+"z": [
+1.25,
+1.45
+],
+"dy": 60
+},
+{
+"t": 11.0,
+"img": "s2",
+"z": [
+1.0,
+1.15
+],
+"dy": 60
+},
+{
+"t": 12.55,
+"img": "s3",
+"z": [
+1.0,
+1.03
+],
+"dy": 170
+},
+{
+"t": 14.3,
+"img": "a1f_0001",
+"anim": "a1f",
+"n": 240,
+"k0": 0,
+"z": [
+1,
+1
+],
+"filmed": [
+0.75,
+480,
+1000,
+700,
+900
+],
+"phone": 1
+},
+{
+"t": 16.35,
+"img": "s4",
+"z": [
+1.2,
+1.6
+]
+},
+{
+"t": 18.1,
+"img": "a1f_0001",
+"anim": "a1f",
+"n": 240,
+"k0": 0,
+"z": [
+1.5,
+1.65
+],
+"streaks": 1,
+"ang": 3.0,
+"dy": 60
+},
+{
+"t": 21.4,
+"img": "s5",
+"z": [
+1.0,
+1.2
+],
+"dy": 60
+},
+{
+"t": 23.2,
+"img": "s7",
+"z": [
+1.0,
+1.12
+],
+"glitch": 1,
+"dy": 150
+},
+{
+"t": 25.45,
+"img": "v1f_0127",
+"anim": "v1f",
+"n": 276,
+"k0": 126,
+"z": [
+1.3,
+1.4
+],
+"dy": 40
+},
+{
+"t": 27.95,
+"img": "v2",
+"z": [
+1.0,
+1.15
+]
+},
+{
+"t": 30.05,
+"img": "a0f_0001",
+"anim": "a0f",
+"n": 180,
+"k0": 0,
+"z": [
+1.35,
+1.6
+],
+"streaks": 1,
+"ang": 3.0
+},
+{
+"t": 33.05,
+"img": "a2f_0001",
+"anim": "a2f",
+"n": 180,
+"k0": 0,
+"z": [
+1.45,
+1.5
+],
+"glitch": 1,
+"dy": 60
+},
+{
+"t": 35.75,
+"img": "s4",
+"z": [
+1.55,
+1.9
+],
+"flicker": 1
+},
+{
+"t": 38.9,
+"img": "a1f_0001",
+"anim": "a1f",
+"n": 240,
+"k0": 0,
+"z": [
+1,
+1
+],
+"filmed": [
+0.85,
+500,
+1000,
+680,
+880
+],
+"phone": 1
+}
+],
+"overlays": [
+{
+"type": "title",
+"t0": 0,
+"t1": 3.9,
+"lines": [
+[
+"FILMÉ EN CHINE ?",
+"w"
+],
+[
+"VRAI OU FAKE ?",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+130,
+160
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 0,
+"t1": 3.9,
+"text": "SIMULATION 3D",
+"y": 1380,
+"size": 84
+},
+{
+"type": "title",
+"t0": 3.95,
+"t1": 6.9,
+"lines": [
+[
+"FILMÉ AVEC",
+"w"
+],
+[
+"UN GRILLE-PAIN",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+140,
+140
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 3.95,
+"t1": 6.9,
+"text": "SIMULATION 3D",
+"y": 1380,
+"size": 84
+},
+{
+"type": "title",
+"t0": 6.93,
+"t1": 8.8,
+"lines": [
+[
+"ILLUSTRATION",
+"w"
+],
+[
+"3D",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+140,
+200
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 8.85,
+"t1": 10.95,
+"lines": [
+[
+"1 SEUL",
+"w"
+],
+[
+"RÉACTEUR ?",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+170,
+170
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 11.0,
+"t1": 12.5,
+"lines": [
+[
+"2 DÉRIVES",
+"r"
+],
+[
+"INCLINÉES",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+170,
+150
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 12.55,
+"t1": 14.25,
+"lines": [
+[
+"SILHOUETTE",
+"w"
+],
+[
+"FURTIVE",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+140,
+170
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 6.93,
+"t1": 14.25,
+"text": "SU-75 RUSSE, PAS L'AVION FILMÉ",
+"y": 1380,
+"size": 60
+},
+{
+"type": "title",
+"t0": 14.3,
+"t1": 16.3,
+"lines": [
+[
+"DEPUIS LE",
+"w"
+],
+[
+"20 DÉCEMBRE",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+120,
+160
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 14.3,
+"t1": 16.3,
+"text": "SIMULATION 3D",
+"y": 1380,
+"size": 84
+},
+{
+"type": "title",
+"t0": 16.35,
+"t1": 18.05,
+"lines": [
+[
+"PÉKIN",
+"r"
+],
+[
+"SILENCE TOTAL",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+190,
+130
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 18.1,
+"t1": 23.15,
+"lines": [
+[
+"UNE PISTE",
+"w"
+],
+[
+"NON PROUVÉE",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+160,
+150
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 19.6,
+"t1": 25.4,
+"text": "MODÈLE : SU-75, PAS LA MAQUETTE",
+"y": 1380,
+"size": 72
+},
+{
+"type": "title",
+"t0": 23.2,
+"t1": 25.4,
+"lines": [
+[
+"AVEC…",
+"w"
+],
+[
+"OU SANS PILOTE",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+170,
+130
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 25.45,
+"t1": 30.0,
+"lines": [
+[
+"RIVAL DU F-35B ?",
+"r"
+],
+[
+"PAS DE PREUVE",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+135,
+120
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 25.45,
+"t1": 30.0,
+"text": "F-35B (MODÈLE 3D)",
+"y": 1380,
+"size": 84
+},
+{
+"type": "title",
+"t0": 30.05,
+"t1": 33.0,
+"lines": [
+[
+"CÔTÉ",
+"w"
+],
+[
+"DOUTE",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+150,
+200
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 31.0,
+"t1": 33.0,
+"text": "NON AUTHENTIFIÉE",
+"y": 1380,
+"size": 90
+},
+{
+"type": "title",
+"t0": 33.05,
+"t1": 35.7,
+"lines": [
+[
+"DES COPIES",
+"w"
+],
+[
+"RETOUCHÉES PAR IA",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+150,
+120
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 35.75,
+"t1": 38.85,
+"lines": [
+[
+"RIEN DE PROUVÉ",
+"r"
+],
+[
+"TU TRANCHES",
+"w"
+]
+],
+"y": 300,
+"sizes": [
+140,
+150
+],
+"instant": 1
+},
+{
+"type": "title",
+"t0": 38.9,
+"t1": 42.8,
+"lines": [
+[
+"VRAI…",
+"w"
+],
+[
+"OU FAKE ?",
+"r"
+]
+],
+"y": 300,
+"sizes": [
+180,
+180
+],
+"instant": 1
+},
+{
+"type": "pill",
+"t0": 40.4,
+"t1": 42.8,
+"text": "ÉCRIS-LE EN COMMENTAIRE",
+"y": 1380,
+"size": 90
+}
+],
+"flash": [
+18.1,
+30.05
+],
+"silence": [
+29.95,
+30.1
+]
+}
