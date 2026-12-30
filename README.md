@@ -8,6 +8,8 @@ Vidéos verticales (1080×1920, 60 i/s) de voitures en 3D : présentation, porte
 - `jobs/<date>-<A|B>/` : script, timeline et légendes de chaque vidéo
 - `sfx/`, `assets/` : bruitages, polices, cartes
 
+- `ROUTINE_QUOTIDIENNE.md`, `historique_le_dossier.md` : méthode et vidéos déjà faites (identifiants de comptes masqués)
+
 ## Chaîne de fabrication
 1. `bin/prep_*.py` : prépare le modèle 3D (portes, capot, roues séparés)
 2. `bin/jobs_*.py` : liste des plans et caméras
