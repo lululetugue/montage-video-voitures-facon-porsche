@@ -634,7 +634,7 @@ for n in ([int(float(x)*FPS) for x in sys.argv[4].split(',')] if len(sys.argv)>4
           if el<0: continue
           y=H+80-v_*el;x_+=50*math.sin(ph_+el*4)
           if y<-90: continue
-          b_=Image.new('RGBA',(150,76),(238,238,240,255));d=ImageDraw.Draw(b_);d.rectangle([5,5,144,70],outline=(200,16,30),width=4);d.text((75,37),'$',font=F('Anton-Regular.ttf',48),fill=(200,16,30),anchor='mm')
+          b_=Image.new('RGBA',(150,76),(238,238,240,255));d=ImageDraw.Draw(b_);d.rectangle([5,5,144,70],outline=(200,16,30),width=4);d.text((75,37),'€',font=F('Anton-Regular.ttf',48),fill=(200,16,30),anchor='mm')
           b_=b_.resize((int(150*sz),max(8,int(76*sz*(.35+.65*abs(math.cos(ph_+el*5))))))).rotate(math.degrees(ph_+el*1.6),expand=True,resample=Image.BICUBIC);img.paste(b_,(int(x_-b_.width/2),int(y-b_.height/2)),b_)
       elif k=='cles':  # porte-clés qui se balance
         el=t-o['t0'];q=back(el/.35);L=Image.new('RGBA',(700,700),(0,0,0,0));d=ImageDraw.Draw(L);d.line([350,0,350,250],fill=(235,235,238),width=7);d.ellipse([306,236,394,324],outline=(235,235,238),width=13)

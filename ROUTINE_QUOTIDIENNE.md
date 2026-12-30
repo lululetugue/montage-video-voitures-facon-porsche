@@ -117,3 +117,12 @@ Les 2 vidéos (sujet, formule d'accroche, moyenne panel + tours, notes les plus 
 - LEÇONS TOUR 3 GT-R : « - 20 000 $ » se lit comme une promo, écrire « 1 ERREUR = 20 000 $ » ; montrer la bonne pièce (boîte à l'arrière, pas le moteur) ; pas de portière grande ouverte vue de côté (vitre rouge) ; une seule bulle pour une seule phrase ; ouverture : la voiture arrive en glisse et freine (PC : bin/patch_g1.py, aperçu validé) ; blague aussi dans la partie technique.
 - Fichier > 7 Mo : Drive le refuse. Passer par vidiq_video_upload (localFile, commande lancée ici) ; son videoUrl marche pour YouTube Windsor, l'uploadId pour TikTok (publishAt programmable).
 - Vérifier le nom actuel de l'auteur Sketchfab par l'API avant la légende (il peut avoir changé).
+
+## RÈGLE DU 30/12 : QUE DES BMW (demande du créateur, remplace « une marque différente par vidéo »)
+- Toutes les vidéos, A et B, tous les jours : une BMW en vedette. But : flatter au maximum les conducteurs de BMW et les passionnés de la marque.
+- Toujours un modèle différent (voir l'historique). Pistes : M3 E30, M5 E39, M5 E60 V10, M1, M2, M4 CSL, Z8, i8, 850 CSi, 1M, 2002 Turbo, 3.0 CSL « Batmobile », M3 E92 V8.
+- Flatter avec du VRAI : records, prix, moteur, palmarès, rareté, choix techniques, toujours sourcés. Rien d'inventé.
+- La BMW gagne un duel vrai et sourcé contre une rivale plus chère ou plus puissante. La rivale doit se voir à l'image.
+- Parler en connaisseur : code châssis, code moteur, surnom, détail que seuls les fans remarquent.
+- Fin : question qui lance le débat entre marques (BMW, Mercedes, Audi, Porsche…). On chambre les marques, jamais les gens.
+- Sons : vrais enregistrements de moteur et d'échappement, licence CC0 ou CC BY créditée. Ne jamais présenter le son d'une autre voiture comme celui du modèle montré.
