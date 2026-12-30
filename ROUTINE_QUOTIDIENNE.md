@@ -134,3 +134,6 @@ Les 2 vidéos (sujet, formule d'accroche, moyenne panel + tours, notes les plus 
 - Compteurs : chiffre court en fixe (fixe:1), sinon l'image montre une valeur fausse en cours de comptage.
 - Un modèle proche (ex. Ferrari 360 Modena) est étiqueté comme illustration, à l'écran et en légende.
 - Rendu 3D sur le PC (carte graphique), puis transfert des plans en une seule vidéo.
+- YouTube : Windsor gratuit = 1 vidéo par SEMAINE (vu le 30/12), jamais de paiement. Si une chaîne YouTube est connectée à vidIQ, passer par vidIQ ; sinon le signaler.
+- Jury du 30/12 : finir sur « BM ou [le rival montré] ? », nom de la voiture 1,5 s max, montrer l'écart de chrono, moins de bandeaux au début.
+- Avant montage : vérifier que chaque image demandée existe (monte.sh s'arrête si un morceau échoue).
