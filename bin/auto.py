@@ -88,8 +88,10 @@ for m in bpy.data.materials:
       elif 'glass' in d: glass(m,d['glass'],d.get('k',1.45))
       else: pbr(m,d.get('c'),d.get('r'),d.get('m'),d.get('coat',0),d.get('e',0))
       break
+def txt(s):  # texte 3D : 'txt:POWER'
+  bpy.ops.object.text_add();o=bpy.context.active_object;o.data.body=s;o.data.align_x='CENTER';o.data.align_y='CENTER';o.data.extrude=.02;o.data.size=1;bpy.ops.object.convert(target='MESH')
 def prim(ty,lo,di,co,ru,p,em=0,me=0,rot=(0,0,0)):
-  dict(box=lambda:bpy.ops.mesh.primitive_cube_add(size=1),cyl=lambda:bpy.ops.mesh.primitive_cylinder_add(radius=.5,depth=1,vertices=64))[ty]()
+  dict(box=lambda:bpy.ops.mesh.primitive_cube_add(size=1),cyl=lambda:bpy.ops.mesh.primitive_cylinder_add(radius=.5,depth=1,vertices=64)).get(ty,lambda:txt(ty[4:]))()
   a=bpy.context.active_object;a.location=lo;a.scale=di;a.rotation_euler=[R(q) for q in rot];a.parent=p;m=bpy.data.materials.new('p');pbr(m,co,ru,me,em=em);a.data.materials.append(m);return a
 for d in C.get('prims',[]): prim(d[0],d[1],d[2],d[3],d[4],body,d[5] if len(d)>5 else 0,0,d[6] if len(d)>6 else (0,0,0))
 body.scale=(S,S,S);body.rotation_euler=(0,0,R(C['yaw']));body.location=C.get('off',[0,0,0])
@@ -118,12 +120,22 @@ for x in em_:
   x.parent=eo
   for f in x.data.polygons: f.use_smooth=True
 # MOTEUR ANIME : pieces pis/bie/feu 0-5 + vil
-MO={x.name.split('.')[0]:x for x in em_ if x.name[:3] in('pis','bie','feu','vil')};YC=[(k-2.5)*.091 for k in range(6)];PHV=[0,240,120,120,240,0];ORDRE=[0,480,240,600,120,360]
+MO={x.name.split('.')[0]:x for x in em_ if x.name[:3] in('pis','bie','feu','vil')};YC=[(k-2.5)*.091 for k in range(6)];PHV=[0,240,120,120,240,0];ORDRE=[0,480,240,600,120,360];V10='pis9' in MO
 if MO:
   for m in bpy.data.materials:
-    if m.name=='m_verre': glass(m,(.90,.94,.97),1.25)
+    if m.name=='m_verre': glass(m,(.90,.94,.97),1.25 if not V10 else 1.1)
     if m.name=='m_feu': pbr(m,(1,.24,.05),.5,0,em=22)
+V10=len([q for q in MO if q[:3]=='pis'])==10;PH10=[-45-144*q for q in(0,2,3,4,1)]
+def moteur10(a):  # V10 à 90°, manetons partagés, ordre 1-6-5-10-2-7-3-8-4-9
+  for k in range(10):
+    p=k%5;s=-1 if k<5 else 1;b=R(45*s);t=R(a+PH10[p]);y=(p-2)*.098+s*.0085;x,z=.0376*math.sin(t-b),.0376*math.cos(t-b);h=math.sqrt(.1405**2-x*x)
+    o=MO['pis%d'%k];o.location=((z+h)*math.sin(b),y,(z+h)*math.cos(b));o.rotation_euler=(0,b,0)
+    q=MO['bie%d'%k];q.location=(.0376*math.sin(t),y,.0376*math.cos(t));q.rotation_euler=(0,b+math.atan2(-x,h),0)
+    f=(a-144*(0,2,3,4,1)[p]-(90 if k>4 else 0))%720;g=max(0,1-f/85.) if f<85 else 0.0;w=z+h+.032+.010*g
+    o=MO['feu%d'%k];o.location=(w*math.sin(b),y,w*math.cos(b));o.rotation_euler=(0,b,0);o.scale=(max(.001,g**.3),max(.001,g**.3),max(.001,.4+g));o.hide_render=g<=.02 or not eng.get('on',1)
+  MO['vil'].rotation_euler=(0,R(a),0)
 def moteur(a):
+  if V10: return moteur10(a)
   for k in range(6):
     t=R(a+PHV[k]);x,z=.0455*math.sin(t),.0455*math.cos(t);h=math.sqrt(.139**2-x*x);MO['pis%d'%k].location=(0,YC[k],z+h)
     b=MO['bie%d'%k];b.location=(x,YC[k],z);b.rotation_euler=(0,math.atan2(-x,h),0);f=(a+PHV[k]-ORDRE_[k])%720;q=max(0,1-f/85.) if f<85 else 0.0
