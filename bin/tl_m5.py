@@ -1,50 +1,58 @@
 exec(open('/root/le-dossier/bin/tl_24.py').read().split("out2('B'")[0].replace('2026-12-24-','2026-12-31-'))
 import json as _j
-END=38.0
-NFX={x['id']:x['n'] for q in 'ERS' for x in _j.load(open('/root/le-dossier/m5/%s.json'%q))['shots']}
-c=dict(h1=0,h2=2.58,h3=4.66,h4=6.15,h5=8.48,h6=10.78,h7=13.85,h8=16.22,h9=18.28,h10=20.05,h11=21.22,h12=23.32,h13=25.25,h14=26.55,h15=28.3,h16=29.75,h17=31.86,h18=33.76);I=list(c);nx=dict(zip(I,[c[i] for i in I[1:]]+[END]));NV=()
-K0=dict(h3=8,h14=60,h7=20,h15=30);NF=dict(NFX)
-for i in I: assert (nx[i]-c[i])*60+K0.get(i,0)<=NFX[i]*1.02,(i,(nx[i]-c[i])*60,NFX[i])
-TR=dict(zip([c[i] for i in I][1:],['avant','haut','avant','gauche','droite','arriere','avant','gauche','avant','avant','droite','arriere','avant','avant','gauche','droite','avant']))
-A=lambda i,**k:an(c[i],i,**dict(dict(z=(1.0,1.03)),**k))
-B=lambda t0,t1,x,s=54,y=1620:dict(P(t0,t1,x,s),y=y)
+END=38.7
+NN=dict(zip(['h%d'%i for i in range(1,19)],[174,162,120,144,192,228,180,162,114,102,174,150,102,174,156,180,156,262]))
+Q=[('h1',0,0),('h2',2.83,0),('h3',4.95,0),('h4',6.72,0),('h5',8.5,103),('h6',9.97,0),('h7',13.06,20),('h9',14.54,0),('h8',15.46,0),('h9',17.5,11),('h10',19.2,0),('h11',20.3,0),('h12',23.2,0),('h9',25.05,11),('h13',26.76,40),('h14',27.76,0),('h15',30.64,30),('h16',31.46,0),('h17',33.41,0),('h18',35.31,0)]
+NF=dict(NN);NV=();TT=[q[1] for q in Q]+[END]
+for q,b in zip(Q,TT[1:]): assert q[2]+(b-q[1])*60<=NN[q[0]]+2,q
+TR=dict(zip(TT[1:-1],['avant','haut','avant','gauche','droite','arriere','avant','gauche','droite','avant','avant','droite','avant','arriere','avant','avant','gauche','droite','avant']))
+mv={'h1':(1,.8),'h4':(1,1.6),'h6':(1,.8),'h8':(1,.9),'h12':(1,.8),'h14':(0,2.2),'h15':(1,2.6),'h17':(1,.7),'h18':(1,.7)}
+def A(i,t): 
+  k=dict(z=(1.0,1.03))
+  if i in mv:
+    if mv[i][0]: k['trails']=1
+    k['shake']=mv[i][1]
+  if t==25.05: k['z']=(1.12,1.3)
+  return an(t,i,**k)
+B=lambda t0,t1,x,s=66,y=1645:dict(P(t0,t1,x,s),y=y)
 M=lambda t1,*m,**k:dict(type='mots',t0=m[0][0],t1=t1,mots=[[a,b,int(len(r)>0)] for a,b,*r in m],**k)
 FX=lambda o:dict(o,fixe=1)
-out2('A',END,'RENDU 3D BLENDER · MODÈLES CC BY / SKETCHFAB :\nTOBSHA.2011 · ALIEEEN · ALTROUS',[
- A('h1',trails=1,shake=.8),A('h2'),A('h3'),A('h4',trails=1,shake=1.6),A('h5'),A('h6',trails=1,shake=.8),A('h7'),A('h8',trails=1,shake=.9),A('h9'),A('h10'),A('h11'),A('h12',trails=1,shake=.8),A('h13'),A('h14',shake=1.4),A('h15',trails=1,shake=1.6),A('h16'),A('h17',trails=1,shake=.7),A('h18',trails=1,shake=.7)],[
- FX(T(0,c['h2'],('TA BM TE CACHE','w'),('107 CHEVAUX','r'),sizes=[165,230],inst=1)),B(-.6,c['h2'],'BMW M5 E60',60),
- T(c['h2'],3.96,('AU DÉMARRAGE','w'),sizes=[190],inst=1),FX(T(3.98,c['h3'],('AU DÉMARRAGE','w'),('400 CH','r'),sizes=[150,340],inst=1)),B(c['h2'],c['h3'],'RÉGLAGE PAR DÉFAUT, DIXIT BMW',52),
- T(c['h3'],5.6,('UN','w'),('BOUTON','r'),sizes=[150,320],inst=1),T(5.62,c['h4'],('ET','w'),('BOUM','r'),sizes=[150,380],inst=1),
- dict(type='count',t0=c['h4'],t1=7.34,a=400,b=507,ramp=.55,y=400,size=330,fmt='%d CH',red=1),B(c['h4'],7.34,'+107 CH · BOUTON POWER',58),
- T(7.38,c['h5'],('BMW','w'),('M5','r'),sizes=[190,400],inst=1),T(c['h5'],c['h6'],('BMW M5','w'),('E60','r'),sizes=[190,380],inst=1),B(c['h5'],c['h6'],'LANCÉE EN 2004 · V10 5.0',56),
- T(c['h6'],12.72,('TON POTE :','w'),('LAMBORGHINI','r'),sizes=[150,240],inst=1),FX(T(12.76,c['h7'],('LAMBORGHINI','w'),('500 CH','r'),sizes=[170,340],inst=1)),B(c['h6'],c['h7'],'GALLARDO, PREMIÈRE VERSION',52),
- FX(T(c['h7'],15.28,('TOI :','w'),('4 PORTES','r'),sizes=[150,290],inst=1)),T(15.3,c['h8'],('BÉBÉ','w'),('À BORD','r'),sizes=[220,290],inst=1),
- FX(T(c['h8'],c['h9'],('BM  507 CH','w'),('LAMBO  500 CH','r'),sizes=[230,190],inst=1)),B(c['h8'],c['h9'],'+7 CH POUR LA BERLINE',58),
- T(c['h9'],c['h10'],("C'EST POUR",'w'),('LA FAMILLE','r'),sizes=[170,260],inst=1),dict(type='stamp',t0=19.1,t1=c['h10'],text='FAMILY.',size=170,y=1500,rot=8),
- T(c['h10'],c['h11'],('ON OUVRE','w'),('LE CAPOT','r'),sizes=[170,270],inst=1),
- FX(T(c['h11'],22.24,('10','r'),('CYLINDRES','w'),sizes=[340,190],inst=1)),FX(T(22.26,c['h12'],('0','r'),('TURBO','w'),sizes=[340,230],inst=1)),B(c['h11'],c['h12'],'MOTEUR ÉCORCHÉ, SIMPLIFIÉ',48,1660),
- T(c['h12'],c['h13'],('COMME LA','w'),('FORMULE 1','r'),sizes=[160,280],inst=1),B(c['h12'],c['h13'],"V10 EN F1 JUSQU'EN 2005",56),
- T(c['h13'],c['h14'],('ON LE SORT','r'),sizes=[190],inst=1),dict(type='count',t0=c['h14'],t1=c['h15'],a=1000,b=8250,ramp=1.3,y=400,size=180,fmt='%d TR/MIN',red=1),B(c['h14'],c['h15'],'MOTEUR ÉCORCHÉ, SIMPLIFIÉ',48,1660),
- T(c['h15'],c['h16'],('ÉCOUTE','w'),('ÇA','r'),sizes=[200,360],inst=1),B(27.7,c['h15'],"VRAI SON D'UNE BMW M6",56,1560),B(c['h15'],c['h16'],"VRAI SON D'UNE BMW M6",60),
- T(c['h16'],30.86,("MOTEUR DE L'ANNÉE",'w'),sizes=[150],inst=1),FX(T(30.88,c['h17'],("MOTEUR DE L'ANNÉE",'w'),('2005 + 2006','r'),sizes=[140,250],inst=1)),B(c['h16'],c['h17'],'LE V10 DE LA M5 · TOUTES CATÉGORIES',50),
- T(c['h17'],33.1,('TU ROULES','w'),('EN BM ?','r'),sizes=[180,300],inst=1),T(33.12,c['h18'],('RESPECT','r'),sizes=[320],inst=1),
- T(c['h18'],35.3,('TON','w'),('ÉQUIPE ?','r'),sizes=[170,300],inst=1),T(35.32,36.04,('BM','w'),sizes=[330],inst=1),T(36.06,END,('BM','w'),('OU LAMBO ?','r'),sizes=[250,270],inst=1),B(35.32,END,'OU MERCEDES ? AUDI ? ÉCRIS TON CAMP',56),
- M(c['h2'],(.1,'Ta'),(.28,'BM',1),(.86,'te'),(1.04,'cache'),(1.58,'107'),(2.08,'chevaux.',1)),
- M(c['h3'],(2.66,'Au'),(2.76,'démarrage,',1),(3.52,'elle'),(3.7,"t'en"),(3.82,'donne'),(4.0,'400.',1)),
- M(5.44,(4.72,'Un'),(4.9,'bouton…',1)),M(c['h4'],(5.46,'et'),(5.62,'boum :',1)),M(7.34,(6.16,'507 !',1)),
- M(c['h5'],(7.4,'BMW'),(8.36,'M5.',1)),M(c['h6'],(9.6,'La'),(9.78,'E60.',1)),
- M(12.74,(10.84,'Ton'),(11.04,'pote',1),(11.4,'arrive'),(11.78,'en'),(11.9,'Lamborghini.',1)),M(c['h7'],(12.84,'500'),(13.3,'chevaux.',1)),
- M(15.28,(13.9,'Toi ?',1),(14.38,'Quatre'),(14.72,'portes.',1)),M(c['h8'],(15.32,'Bébé',1),(15.62,'à'),(15.74,'bord.')),
- M(c['h9'],(16.32,'Et'),(16.78,'7',1),(17.08,'chevaux'),(17.44,'de'),(17.56,'plus',1),(17.82,'que'),(17.96,'lui !')),
- M(c['h10'],(18.36,"C'est"),(18.62,'pour'),(19.08,'la'),(19.22,'famille.',1)),
- M(c['h11'],(20.12,'On'),(20.34,'ouvre'),(20.58,'le'),(20.72,'capot.',1)),M(22.24,(21.26,'Dix',1),(21.42,'cylindres.')),M(c['h12'],(22.26,'Zéro',1),(22.64,'turbo.')),
- M(c['h13'],(23.38,'Comme'),(23.6,'la'),(23.74,'Formule 1,',1),(24.56,'à'),(24.64,"l'époque.")),
- M(26.58,(25.34,'On'),(25.48,'sort'),(25.82,'le'),(25.94,'moteur.',1)),M(c['h15'],(26.62,'Écoute-le'),(27.08,'hurler !',1)),
- M(30.88,(29.8,'Moteur'),(30.2,'de'),(30.32,"l'année.",1)),M(c['h17'],(30.9,'Deux',1),(31.06,'fois'),(31.24,'de'),(31.34,'suite.')),
- M(33.1,(31.94,'Tu'),(32.1,'roules'),(32.3,'en'),(32.42,'BM ?',1)),M(c['h18'],(33.12,'Respect.',1)),
- M(35.3,(33.86,'Alors,'),(34.42,'ton'),(34.58,'équipe ?',1)),M(END,(35.32,'BM…',1),(36.04,'ou'),(36.12,'Lamborghini ?',1))],
- flash=[6.15,19.1],silence=[],cam_jobs=['/root/le-dossier/m5/%s.json'%q for q in 'ERS'])
+W=lambda t0,t1,a,b=None,s=(170,270):T(t0,t1,(a,'w'),(b,'r'),sizes=list(s),inst=1) if b else T(t0,t1,(a,'w'),sizes=[s[0]],inst=1)
+out2('A',END,'RENDU 3D BLENDER · MODÈLES CC BY / SKETCHFAB :\nTOBSHA.2011 · ALIEEEN · ALTROUS',[A(i,t) for i,t,_ in Q],[
+ FX(W(0,2.83,'CETTE BM TE CACHE','107 CHEVAUX',(148,230))),B(-.6,2.83,'DEVINE LAQUELLE',70),
+ W(2.83,3.5,'AU DÉMARRAGE',s=(190,)),FX(W(3.52,4.95,'AU DÉMARRAGE','400 CH',(150,300))),B(2.83,4.95,"RÉGLAGE D'USINE",70),
+ W(4.95,5.96,'UN SEUL','BOUTON',(150,320)),W(5.98,6.72,'ET','BOUM',(150,380)),
+ dict(type='count',t0=6.72,t1=8.5,a=400,b=507,ramp=.4,y=400,size=330,fmt='%d CH',red=1),B(6.72,8.5,'+107 CH · BOUTON POWER',66),
+ W(8.5,9.97,'BMW M5','E60',(190,290)),B(8.5,9.97,'V10 5.0 · PRÉSENTÉE EN 2004',62),
+ W(9.97,12.05,'TON POTE :','LAMBORGHINI',(150,240)),FX(W(12.07,13.06,'LAMBORGHINI','500 CH',(170,300))),B(9.97,13.06,'PREMIÈRE GALLARDO',68),
+ FX(W(13.06,14.54,'TOI :','4 PORTES',(150,290))),W(14.54,15.46,'BÉBÉ À BORD',s=(210,)),
+ FX(T(15.46,17.5,('BM  507 CH','w'),('LAMBO  500 CH','r'),sizes=[230,190],inst=1)),B(15.46,17.5,'+7 CH POUR LA BERLINE',66),
+ W(17.5,19.2,"C'EST POUR",'LA FAMILLE',(170,250)),dict(type='stamp',t0=18.44,t1=19.2,text='FAMILY.',size=170,y=1210,rot=-7),
+ W(19.2,20.3,'ON OUVRE','LE CAPOT',(170,260)),
+ W(20.3,21.4,'10 CYLINDRES',s=(210,)),FX(W(21.42,22.44,'10 CYLINDRES','0 TURBO',(190,270))),W(22.46,23.2,'ZÉRO','EXCUSE',(190,310)),B(20.3,23.2,'MOTEUR ÉCORCHÉ, SIMPLIFIÉ',56,1660),
+ W(23.2,25.05,'COMME UNE','FORMULE 1',(160,280)),B(23.2,25.05,'EN 2005, LA F1 ROULE EN V10',62),W(25.05,26.76,'AVEC UN','SIÈGE BÉBÉ',(150,260)),
+ T(26.76,27.76,('ON LE SORT','r'),sizes=[190],inst=1),dict(type='count',t0=27.76,t1=30.64,a=1000,b=8250,ramp=2.5,y=400,size=190,fmt='%d TR/MIN',red=1),B(27.76,29.24,'MOTEUR ÉCORCHÉ, SIMPLIFIÉ',56,1660),
+ B(29.26,31.46,"VRAI SON D'UNE BMW M6",70),W(30.64,31.46,'ÉCOUTE','ÇA',(190,260)),
+ W(31.46,32.46,"MOTEUR DE L'ANNÉE",s=(150,)),FX(W(32.48,33.41,"MOTEUR DE L'ANNÉE",'2005 + 2006',(140,250))),B(31.46,33.41,'TOUTES CATÉGORIES',68),
+ W(33.41,34.68,'TU ROULES','EN BM ?',(180,300)),T(34.7,35.31,('RESPECT','r'),sizes=[320],inst=1),
+ T(35.31,36.86,('TON','w'),('ÉQUIPE ?','r'),sizes=[170,300],inst=1),W(36.88,37.58,'BM',s=(330,)),W(37.6,END,'BM','OU LAMBO ?',(250,270)),B(36.88,END,'MERCEDES ? AUDI ? ÉCRIS TON CAMP',60),
+ M(2.83,(.12,'Cette'),(.48,'BM',1),(1.2,'te'),(1.4,'cache'),(1.98,'107'),(2.32,'chevaux.',1)),
+ M(4.95,(2.88,'Au'),(3.0,'démarrage,',1),(3.8,'elle'),(3.96,"t'en"),(4.08,'donne'),(4.26,'400.',1)),
+ M(5.96,(4.98,'Un'),(5.16,'seul'),(5.44,'bouton…',1)),M(6.72,(5.98,'et'),(6.16,'boum :',1)),M(7.62,(6.74,'507 !',1)),
+ M(9.97,(7.7,"C'est"),(7.88,'la'),(8.12,'M5',1),(9.04,'E60.',1)),
+ M(12.05,(10.02,'Ton'),(10.24,'pote',1),(10.6,'arrive'),(10.98,'en'),(11.1,'Lamborghini.',1)),M(13.06,(12.08,'500'),(12.54,'chevaux.',1)),
+ M(14.54,(13.12,'Toi ?',1),(13.62,'Quatre'),(13.96,'portes.',1)),M(15.46,(14.56,'Bébé',1),(14.86,'à'),(14.98,'bord.')),
+ M(17.5,(15.54,'Et'),(16.0,'7',1),(16.3,'chevaux'),(16.66,'de'),(16.78,'plus',1),(17.04,'que'),(17.18,'lui !')),
+ M(19.2,(17.58,"C'est"),(17.84,'pour'),(18.3,'la'),(18.44,'famille.',1)),
+ M(20.3,(19.3,'On'),(19.5,'ouvre'),(19.74,'le'),(19.88,'capot.',1)),M(21.4,(20.46,'Dix',1),(20.64,'cylindres.')),M(22.44,(21.42,'Zéro',1),(21.74,'turbo.')),M(23.2,(22.48,'Zéro',1),(22.84,'excuse.',1)),
+ M(25.05,(23.62,'Comme'),(23.8,'une'),(23.98,'Formule 1…',1)),M(26.76,(25.16,'avec'),(25.44,'un'),(25.56,'siège',1),(26.02,'bébé.',1)),
+ M(28.1,(26.84,'On'),(27,'sort'),(27.32,'le'),(27.44,'moteur.',1)),M(29.22,(28.16,'Écoute-le'),(28.64,'hurler !',1)),
+ M(32.46,(31.34,'Moteur'),(31.74,'de'),(31.86,"l'année.",1)),M(33.41,(32.48,'Deux',1),(32.62,'fois'),(32.8,'de'),(32.9,'suite.')),
+ M(34.68,(33.48,'Tu'),(33.64,'roules'),(33.84,'en'),(33.96,'BM ?',1)),M(35.31,(34.7,'Respect.',1)),
+ M(36.86,(35.42,'Alors,'),(35.98,'ton'),(36.14,'équipe ?',1)),M(END,(36.88,'BM…',1),(37.6,'ou'),(37.72,'Lamborghini ?',1))],
+ flash=[6.72,18.44],silence=[],cam_jobs=['/root/le-dossier/m5/%s.json'%q for q in 'ERS'])
 _p='/root/le-dossier/jobs/2026-12-31-A/timeline.json';_t=_j.load(open(_p))
-for s in _t['shots']: i=s['anim'];s['k0']=K0.get(i,0);s['img']=i+'_%04d'%(s['k0']+1);s['n']=min(NFX[i],s['k0']+round((nx[i]-c[i])*60)+1);print(i,s['t'],s['k0'],s['n'],s.get('tr'))
-_t.update(fil=0,risers=[6.15,27.6],riser_vol=.25,whoosh_vol=.2,pop_vol=.13,voix_gain=2.0,tr_d=.18,boom_vol=.25,impact_vol=.2,lufs=-10.5,music_bass=-1,extra=[[0,'m6_demarre',.34],[3.98,'impact0',.3],[5.62,'clic0',.8],[5.66,'impact0',.45],[6.15,'m6_passage',.38],[8.48,'impact0',.25],[10.8,'f360_gaz',.28],[14.75,'clic0',.6],[15.3,'pop0',.6],[16.25,'m3_accel',.24],[19.1,'tampon0',.7],[20.08,'clic0',.6],[22.26,'impact0',.3],[23.34,'nurburg',.34],[25.3,'cles0',.5],[27.55,'m6_hurle',1.0],[30.88,'tampon0',.5],[31.9,'m6_passage',.22],[33.12,'impact0',.4],[36.06,'impact0',.35]])
+assert len(_t['shots'])==len(Q)
+for s,q,b in zip(sorted(_t['shots'],key=lambda s:s['t']),Q,TT[1:]): s['k0']=q[2];s['img']=q[0]+'_%04d'%(q[2]+1);s['n']=min(NN[q[0]],q[2]+round((b-q[1])*60)+1)
+_t.update(fil=0,risers=[6.72],riser_vol=.25,whoosh_vol=.2,pop_vol=.13,voix_gain=2.0,tr_d=.18,boom_vol=.25,impact_vol=.2,lufs=-10.5,music_bass=-1,extra=[[0,'m6_demarre',.25],[3.52,'impact0',.3],[6.06,'clic0',.8],[6.18,'impact0',.32],[6.72,'m6_passage',.38],[8.5,'impact0',.25],[10.0,'f360_gaz',.28],[14.0,'clic0',.6],[14.56,'pop0',.6],[15.5,'m3_accel',.24],[18.44,'tampon0',.44],[19.24,'clic0',.6],[21.42,'impact0',.3],[22.46,'impact0',.45],[23.24,'nurburg',.34],[26.76,'cles0',.5],[29.16,'m6_hurle',1.25],[32.48,'tampon0',.5],[33.46,'m6_passage',.22],[34.7,'impact0',.4],[37.6,'impact0',.35],[25.1,'tampon0',.6]])
 _j.dump(_t,open(_p,'w'),ensure_ascii=False);print(END,len(_t['overlays']))

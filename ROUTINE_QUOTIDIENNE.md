@@ -137,3 +137,6 @@ Les 2 vidéos (sujet, formule d'accroche, moyenne panel + tours, notes les plus 
 - YouTube : Windsor gratuit = 1 vidéo par SEMAINE (vu le 30/12), jamais de paiement. Si une chaîne YouTube est connectée à vidIQ, passer par vidIQ ; sinon le signaler.
 - Jury du 30/12 : finir sur « BM ou [le rival montré] ? », nom de la voiture 1,5 s max, montrer l'écart de chrono, moins de bandeaux au début.
 - Avant montage : vérifier que chaque image demandée existe (monte.sh s'arrête si un morceau échoue).
+- Prononciation : écrire chaque phrase dans voix.json (txt = sous-titre, dire = orthographe orale, son = phonèmes voulus), faire 4 à 8 prises avec bin/voix3.py, noter avec bin/note.py (0 = parfait, garder < 0,12), contrôler le mix final par transcription. Astuces : « bé-aime », « Lamborguini », « Mercédesse », « la ème cinq », « euh soixante ». « Nürburgring » reste mauvais (0,19) : ne pas le faire dire.
+- Transfert des plans PC : la vidéo groupée est décalée de 2 images (début de plan = nominal + 2). Vérifier la première et la dernière image de chaque plan, et repérer les images où la carrosserie devient noire.
+- Jury du 31/12 : pas de rival cité à la voix sans être montré ; une vanne aussi dans la partie technique ; chiffre clé en géant.

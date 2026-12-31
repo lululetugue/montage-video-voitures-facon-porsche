@@ -1,6 +1,6 @@
-YOUTUBE TITRE: Ta BMW M5 te cache 107 chevaux 😳 (et bat une Lamborghini) #shorts
+YOUTUBE TITRE: Cette BMW M5 te cache 107 chevaux 😳 (plus puissante que la première Gallardo) #shorts
 LEGENDE:
-Ta BM te cache 107 chevaux. 😳 BMW M5 E60 : 400 ch par défaut au démarrage, bouton POWER… 507 ch. Une berline 4 portes, 7 ch de plus que la première Lamborghini Gallardo (500 ch). V10 atmosphérique, 8 250 tr/min maxi, élu moteur de l'année 2005 et 2006, toutes catégories. Et toi, ton camp : BM, Lambo, Mercedes ou Audi ? 👇
+Cette BM te cache 107 chevaux. 😳 BMW M5 E60 : 400 ch par défaut au démarrage, bouton POWER… 507 ch. Une berline 4 portes, 7 ch de plus que la première Lamborghini Gallardo (500 ch). V10 atmosphérique, 8 250 tr/min maxi, élu moteur de l'année 2005 et 2006, toutes catégories. Et toi, ton camp : BM, Lambo, Mercedes ou Audi ? 👇
 
 #shorts #bmw #m5 #e60 #teambmw #v10 #lamborghini #ledossier
 

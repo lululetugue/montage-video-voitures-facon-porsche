@@ -1,11 +1,11 @@
 [
 {
-"txt": "Ta BM te cache 107 chevaux.",
+"txt": "Cette BM te cache 107 chevaux.",
 "dire": [
-"Ta bé-aime te cache cent sept chevaux.",
-"Ta bé ème te cache cent sept chevaux."
+"Cette bé-aime te cache cent sept chevaux.",
+"Cette bé ème te cache cent sept chevaux."
 ],
-"son": "t a b e ɛ m t ə k a ʃ s ɑ̃ s ɛ t ʃ ə v o"
+"son": "s ɛ t b e ɛ m t ə k a ʃ s ɑ̃ s ɛ t ʃ ə v o"
 },
 {
 "txt": "Au démarrage, elle t'en donne 400.",
@@ -15,7 +15,7 @@
 "son": "o d e m a ʁ a ʒ ɛ l t ɑ̃ d ɔ n k a t ʁ ə s ɑ̃"
 },
 {
-"txt": "Un bouton… et boum : 507 !",
+"txt": "Un seul bouton… et boum : 507 !",
 "dire": [
 "Un bouton. Et boum : cinq cent sept !",
 "Un seul bouton, et boum, cinq cent sept !"
@@ -23,12 +23,12 @@
 "son": "œ̃ b u t ɔ̃ e b u m s ɛ̃ k s ɑ̃ s ɛ t"
 },
 {
-"txt": "BMW M5. La E60.",
+"txt": "C'est la M5 E60.",
 "dire": [
-"Bé aime double-vé, aime cinq. La euh soixante.",
-"Bé ème double vé ème cinq. La eu soixante."
+"C'est la ème cinq, euh soixante.",
+"C'est la aime cinq. Euh soixante."
 ],
-"son": "b e ɛ m d u b l ə v e ɛ m s ɛ̃ k l a ø s w a s ɑ̃ t"
+"son": "s e l a ɛ m s ɛ̃ k ə s w a s ɑ̃ t"
 },
 {
 "txt": "Ton pote arrive en Lamborghini. 500 chevaux.",
@@ -72,20 +72,20 @@
 "son": "ɔ̃ n u v ʁ ə l ə k a p o"
 },
 {
-"txt": "Dix cylindres. Zéro turbo.",
+"txt": "Dix cylindres. Zéro turbo. Zéro excuse.",
 "dire": [
-"Dix cylindres. Zéro turbo !",
-"Dix cylindres, et zéro turbo.",
-"Dix cylindres. Zéro turrebo."
+"Dix cylindres. Zéro turbo. Zéro excuse.",
+"Dix cylindres, zéro turbo, zéro excuse !"
 ],
-"son": "d i s i l ɛ̃ d ʁ z e ʁ o t y ʁ b o"
+"son": "d i s i l ɛ̃ d ʁ z e ʁ o t y ʁ b o z e ʁ o ɛ k s k y z"
 },
 {
-"txt": "Comme la Formule 1, à l'époque.",
+"txt": "Comme une Formule 1… avec un siège bébé.",
 "dire": [
-"Comme la Formule un, à l'époque."
+"Comme une Formule Un. Avec un siège bébé.",
+"Comme une Formule Un, avec un siège bébé !"
 ],
-"son": "k ɔ m l a f ɔ ʁ m y l œ̃ a l e p ɔ k"
+"son": "k ɔ m y n f ɔ ʁ m y l ɛ̃ a v ɛ k ɛ̃ s j ɛ ʒ b e b e"
 },
 {
 "txt": "On sort le moteur. Écoute-le hurler !",
