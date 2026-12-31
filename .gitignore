@@ -7,6 +7,10 @@ __pycache__/
 # lourd, privé ou recalculable : reste hors du dépôt
 models/*
 !models/f360/
+!models/m5/
+!models/m5mot/
+!models/gal/
+!models/CREDITS_M5.md
 music/
 voice/
 out/
