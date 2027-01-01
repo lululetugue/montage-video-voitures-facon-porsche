@@ -119,6 +119,7 @@ c0=[(a+b)/2 for a,b in zip(mn,mx)];eo=emp('eo',[-q for q in c0],er)
 for x in em_:
   x.parent=eo
   for f in x.data.polygons: f.use_smooth=True
+CU=[x for x in em_ if x.name.startswith('cut')];CC=V((0,.18,.07))
 # MOTEUR ANIME : pieces pis/bie/feu 0-5 + vil
 MO={x.name.split('.')[0]:x for x in em_ if x.name[:3] in('pis','bie','feu','vil')};YC=[(k-2.5)*.091 for k in range(6)];PHV=[0,240,120,120,240,0];ORDRE=[0,480,240,600,120,360];V10='pis9' in MO
 if MO:
@@ -136,11 +137,13 @@ def moteur10(a):  # V10 à 90°, manetons partagés, ordre 1-6-5-10-2-7-3-8-4-9
   MO['vil'].rotation_euler=(0,R(a),0)
 def moteur(a):
   if V10: return moteur10(a)
-  for k in range(6):
+  for k in range(NC):
     t=R(a+PHV[k]);x,z=.0455*math.sin(t),.0455*math.cos(t);h=math.sqrt(.139**2-x*x);MO['pis%d'%k].location=(0,YC[k],z+h)
     b=MO['bie%d'%k];b.location=(x,YC[k],z);b.rotation_euler=(0,math.atan2(-x,h),0);f=(a+PHV[k]-ORDRE_[k])%720;q=max(0,1-f/85.) if f<85 else 0.0
     o=MO['feu%d'%k];o.location=(0,YC[k],z+h+.032+.012*q);o.scale=(max(.001,q**.3),max(.001,q**.3),max(.001,.4+q));o.hide_render=q<=.02 or not eng.get('on',1)
   MO['vil'].rotation_euler=(0,R(a),0)
+NC=len([q for q in MO if q[:3]=='pis']) or 6
+if NC==4: YC=[(k-1.5)*.091 for k in range(4)];PHV=[0,180,180,0];ORDRE=[0,540,180,360]  # 1-3-4-2
 ORDRE_=[(PHV[k]+d)%720 for k,d in enumerate(ORDRE)]
 ORDRE_=[o-(o%360) for o in ORDRE_]
 er.scale=[E['scale']]*3;er.rotation_euler=[R(q) for q in E['rot']]
@@ -204,6 +207,11 @@ def pose(sh,u,n):
   e=sh.get('eng')
   if e: eng.location=ev(e['loc'],u);eng.rotation_euler=[R(q) for q in ev(e.get('rot',[0,0,0]),u)];q=ev(e.get('sc',1),u);eng.scale=(q,q,q)
   if e and MO: moteur(ev(e.get('vil',0),u))
+  if 'mot' in piv: piv['mot'].location=V(C['pivots']['mot'])+V((0,0,g('mot')))
+  ct=ev(sh.get('cut',[0,0,0]),u)  # morceau scié : avance, chute, bascule
+  for o in CU:
+    q=mathutils.Matrix.Rotation(R(ct[2]),4,'X');z=CC+V((0,ct[0],ct[1]));o.matrix_basis=mathutils.Matrix.Translation(z)@q@mathutils.Matrix.Translation(-CC)
+  for k_,K in sh.get('pl',{}).items(): PR[k_].location=ev(K,u)
   c=V(ev(sh['cam'],u));l=V(ev(sh['look'],u));cam.location=c;cam.data.dof.use_dof=bool(J.get('fstop'));cam.data.dof.aperture_fstop=J.get('fstop',4) or 4;cam.data.dof.focus_distance=max(.3,(l-c).length-sh.get('fd',.9));cam.data.lens=ev(sh.get('lens',35),u);cam.rotation_euler=(l-c).to_track_quat('-Z','Y').to_euler();rig.location=ev(sh.get('rig',[0,0,0]),u);el.energy=g('el',0);IL.energy=g('int',J.get('int',9));io.location=sh.get('ip',(-.1,0,1.0))
 PK,PN=[int(x) for x in os.environ.get('PART','0/1').split('/')];cnt=0;F=J.get('only')
 for sh in J['shots']:

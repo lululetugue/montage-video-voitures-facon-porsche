@@ -10,7 +10,12 @@ models/*
 !models/m5/
 !models/m5mot/
 !models/gal/
+!models/evo/
+!models/e30cul/
+!models/e30mot/
+!models/e30/
 !models/CREDITS_M5.md
+!models/CREDITS_E30.md
 music/
 voice/
 out/
