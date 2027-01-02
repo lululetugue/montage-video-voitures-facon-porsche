@@ -10,11 +10,12 @@ def d(a,b):
     for j,y in enumerate(b): c.append(min(p[j+1]+(.3 if x=='ə' else 1),c[j]+(.3 if y=='ə' else 1),p[j]+(0 if x==y else .25 if eq.get(x,x)==eq.get(y,y) else 1)))
     p=c
   return p[-1]
-for f in sorted(glob.glob(J+'/prises/*.wav')):
+P=[int(x) for x in os.environ.get('PART','0/1').split('/')];F2=F if P[1]==1 else F[:-5]+'_%d.json'%P[0]
+for q,f in enumerate(sorted(glob.glob(J+'/prises/*.wav'))):
+  if q%P[1]!=P[0]: continue
   k=os.path.basename(f)[:-4]
   if k in N: continue
-  w=wave.open(f);T=w.getnframes()/w.getframerate();r=lit(f,0,T);a=L[int(k[:2])]['son'].split();b=[x[0] for x in r];N[k]=[round(d(a,b)/len(a),3),round(T,2),' '.join(b)]
-json.dump(N,open(F,'w'),ensure_ascii=False)
+  w=wave.open(f);T=w.getnframes()/w.getframerate();r=lit(f,0,T);a=L[int(k[:2])]['son'].split();b=[x[0] for x in r];N[k]=[round(d(a,b)/len(a),3),round(T,2),' '.join(b)];json.dump(N,open(F2,'w'),ensure_ascii=False)
 for i,l in enumerate(L):
   R=sorted((v[0],k,v[1],v[2]) for k,v in N.items() if int(k[:2])==i)
   if R: print(i,l['txt'],'\n   veut',l['son'])
